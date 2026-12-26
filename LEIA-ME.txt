@@ -1,0 +1,45 @@
+GameTL - tradutor de jogos para Android (protótipo 0.1)
+=======================================================
+
+O QUE ELE FAZ
+- Fica como uma barrinha flutuante sobre o jogo (≡  TR  ✕  ■).
+- Você toca em TR: ele captura a tela, lê o texto em japonês (no próprio aparelho),
+  manda para o Gemini e desenha balões com a tradução em cima do texto.
+- ✕ apaga os balões. ■ desliga o tradutor. ≡ serve para arrastar a barrinha.
+- Várias chaves de API: se uma der limite de uso (429), for recusada ou o serviço
+  estiver sobrecarregado, ele passa para a próxima, e depois da última volta para a primeira.
+
+COMO TER O APK (o GitHub compila de graça)
+1. Crie uma conta gratuita em github.com.
+2. Clique em "+" (canto superior direito) > "New repository". Dê um nome (ex.: gametl),
+   deixe "Private" marcado se quiser, e clique em "Create repository".
+3. Na página do repositório, clique em "uploading an existing file".
+4. Abra a pasta do projeto no Explorer, selecione TUDO que está dentro dela
+   (inclusive a pasta ".github") e arraste para a página do GitHub.
+   Role até o fim e clique em "Commit changes".
+   Se a pasta .github não subir: clique em "Add file" > "Create new file", escreva no nome
+   .github/workflows/build.yml  (as barras criam as pastas) e cole o conteúdo do arquivo
+   build.yml que está dentro de .github/workflows do projeto. Clique em "Commit changes".
+5. Clique na aba "Actions". Vai aparecer "Build APK" rodando (bolinha amarela, uns 5 a 10 minutos).
+   Se não começar sozinho: clique em "Build APK" > "Run workflow".
+6. Quando ficar verde, clique na execução e, em "Artifacts", baixe "GameTL-apk" (é um .zip
+   com o app-debug.apk dentro). Se ficar vermelho, clique nele e copie o texto do erro.
+
+INSTALAR NO TABLET
+1. Passe o app-debug.apk para o tablet e abra-o.
+2. Se o Android bloquear, libere "Instalar apps desconhecidos" para o app que você usou
+   para abrir o arquivo. Em Samsung, o "Bloqueio automático" (Auto Blocker) pode impedir
+   a instalação: Configurações > Segurança e privacidade > Bloqueio automático.
+3. Abra o GameTL, siga os passos da tela (permitir sobrepor apps, colar a chave do Gemini,
+   Salvar, Testar tradução, Ligar tradutor). Na janela do Android sobre gravar a tela,
+   escolha "Tela inteira" / "Iniciar agora".
+
+SE ALGO DER ERRADO
+- Abra o GameTL, role até "Log", toque em "Copiar log" e cole na conversa.
+- Tela preta ao capturar: o jogo bloqueia gravação de tela. Não tem como contornar.
+- O tradutor fecha sozinho em jogos pesados: em Configurações > Apps > GameTL > Bateria,
+  escolha "Sem restrições".
+
+SUA CHAVE DE API
+- Fica só no aparelho (armazenamento privado do app). Não está no código do projeto.
+- Nunca coloque sua chave dentro dos arquivos antes de subir para o GitHub.
